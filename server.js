@@ -14,7 +14,7 @@ const app = express();
 
 // 🔥 MIDDLEWARES (IMPORTANT)
 app.use(cors({
-    origin: ["http://localhost:5173", "http://localhost:5174"],
+    origin: ["http://localhost:5173", "http://localhost:5174","https://ikprompts.netlify.app","https://ikpromptsadmin.netlify.app"],
   credentials: true,
 }));
 
