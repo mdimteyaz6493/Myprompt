@@ -20,7 +20,7 @@ router.post("/", protect, addCategory);
  * @desc    Get all categories
  * @access  Private (Admin)
  */
-router.get("/", protect, getCategories);
+router.get("/", getCategories);
 
 /**
  * @route   DELETE /api/categories/:id
