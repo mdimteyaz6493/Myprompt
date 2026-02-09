@@ -3,7 +3,10 @@ import {cloudinary} from "../config/cloudinary.js";
 
 // ➤ Add Prompt
 export const addPrompt = async (req, res) => {
-  const { title, category, description, promptText,wallpaper  } = req.body;
+  const { title, category, description, promptText} = req.body;
+
+    // 🔥 HARD CONVERSION
+  const wallpaper = req.body.wallpaper === "true";
 
   try {
     if (!req.file) {
@@ -15,12 +18,14 @@ export const addPrompt = async (req, res) => {
       category,
       description,
       promptText,
-      wallpaper: wallpaper === "true" || wallpaper === true, 
+      wallpaper,
       image: req.file.path,      // Cloudinary URL
     });
 
     await prompt.save();
     res.status(201).json(prompt);
+    console.log("Wallpaper value:", wallpaper, typeof wallpaper);
+
   } catch (err) {
     console.error("Add Prompt Error:", err);
     res.status(500).json({ error: "Prompt upload failed" });
@@ -75,9 +80,10 @@ export const updatePrompt = async (req, res) => {
     prompt.promptText = promptText || prompt.promptText;
 
     // 👇 wallpaper update (important)
-    if (wallpaper !== undefined) {
-      prompt.wallpaper = wallpaper === "true" || wallpaper === true;
-    }
+    if (req.body.wallpaper !== undefined) {
+  prompt.wallpaper = req.body.wallpaper === "true";
+}
+
     
     await prompt.save();
     res.json(prompt);
